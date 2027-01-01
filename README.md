@@ -167,6 +167,21 @@ $ todo list
 
 *You can use `ls` instead of `list`.*
 
+For scripts and other tools, use `--json` to print the project name and todos as JSON without terminal colors:
+
+```console
+$ todo list --json
+{
+  "name": "Moody",
+  "todos": [
+    {
+      "title": "Write documentation",
+      "done": false
+    }
+  ]
+}
+```
+
 ### Search tasks
 
 ```console
