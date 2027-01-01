@@ -98,6 +98,15 @@ class ListCommand(Command):
         try: todos = data['todos']
         except: todos = []
 
+        args = self.get_command_attributes() or ''
+        if '--json' in args.split():
+            print(json.dumps(
+                {'name': name, 'todos': todos},
+                ensure_ascii=False,
+                indent=2,
+            ))
+            return
+
         self.print_project_name(name)
         self.print_list(todos)
 
